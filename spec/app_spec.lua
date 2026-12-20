@@ -27,7 +27,7 @@ describe("App", function()
         assert.stub(_G.print).was.called(1)
         assert
             .stub(_G.print).was
-            .called_with("menu-entry-swapper-extensions: needs PrettyUI enabled")
+            .called_with("Menu Entry Swapper Extensions: needs PrettyUI enabled")
     end)
 
     it("stays quiet when PrettyUI is there", function()
