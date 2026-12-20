@@ -1,0 +1,14 @@
+{
+  "name": "Menu Entry Swapper Extensions",
+  "version": "0.1.0",
+  "contactEmailAddress": "hi@sereselene.dev",
+  "requiredDependencies": {
+    "prettyui": 6398181,
+    "menu-entry-swapper": 6402302
+  },
+  "optionalDependencies": {},
+  "requiredPermissions": [],
+  "optionalPermissions": [],
+  "hasSettingsIcon": true,
+  "hasRibbonIcon": false
+}

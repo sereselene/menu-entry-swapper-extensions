@@ -1,0 +1,28 @@
+{
+  "name": "menu-entry-swapper-extensions",
+  "private": true,
+  "license": "PolyForm-Strict-1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.12.0",
+      "onFail": "ignore"
+    }
+  },
+  "scripts": {
+    "prepare": "lefthook install && sync-lua-config",
+    "lua-config": "sync-lua-config",
+    "format": "stylua .",
+    "format:check": "stylua --check .",
+    "lint": "luacheck --config node_modules/@sereselene/ci/lua/luacheck.lua .",
+    "bundle": "bundle-plugin plugins/menu-entry-swapper-extensions"
+  },
+  "devDependencies": {
+    "@johnnymorganz/stylua-bin": "2.5.2",
+    "@sereselene/ci": "github:sereselene/ci#d3911f039ff68932a23c73c126c5588d4af34531",
+    "lefthook": "2.3.1"
+  }
+}

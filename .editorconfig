@@ -6,7 +6,16 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{*.lua,.busted,.luacheckrc}]
+[{*.lua,.luacheckrc,.busted}]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+quote_type = double
+call_parentheses = always
+stylua_syntax = lua54
+sort_requires = true
+
+[*.{mjs,js}]
 indent_style = space
 indent_size = 4
 

@@ -1,35 +1,38 @@
+--[[
+Finds and reads the plugin's modules, so specs can check every one.
+]]
+
 local lfs = require("lfs")
 
 local Files = {}
 
-local function collect(folder, found)
-    local names = {}
-    for name in lfs.dir(folder) do
-        if name ~= "." and name ~= ".." then
-            names[#names + 1] = name
-        end
-    end
-    table.sort(names)
-    for _, name in ipairs(names) do
+Files.PLUGIN_FOLDER = "plugins/menu-entry-swapper-extensions/"
+
+local function collect(folder, modulePaths)
+    for name in lfs.dir(Files.PLUGIN_FOLDER .. folder) do
         local path = folder .. "/" .. name
-        if lfs.attributes(path, "mode") == "directory" then
-            collect(path, found)
-        else
-            found[#found + 1] = path
+        if name ~= "." and name ~= ".." then
+            if lfs.attributes(Files.PLUGIN_FOLDER .. path, "mode") == "directory" then
+                collect(path, modulePaths)
+            else
+                modulePaths[#modulePaths + 1] = string.match(path, "^(.+)%.lua$")
+            end
         end
     end
-    return found
 end
 
-function Files.List(folder)
-    if lfs.attributes(folder, "mode") ~= "directory" then
-        return {}
-    end
-    return collect(folder, {})
+---@return string[] modulePaths every module under src as require names it, such as "src/app"
+function Files.SourceModules()
+    local modulePaths = {}
+    collect("src", modulePaths)
+    table.sort(modulePaths)
+    return modulePaths
 end
 
-function Files.ReadWhole(path)
-    local file = assert(io.open(path, "r"))
+---@param modulePath string
+---@return string source
+function Files.ReadModule(modulePath)
+    local file = assert(io.open(Files.PLUGIN_FOLDER .. modulePath .. ".lua", "r"))
     local contents = file:read("a")
     file:close()
     return contents
